@@ -56,27 +56,18 @@ See runtest.jl for examples.
 Requirements:
 
 * Combinatorics
-  
 * Oscar
-
 * Graphs
-
 * CairoMakie
-
 * GraphsMakie
 
 Future plans:
 
 * Improve use of keyword arguments, namespaces, etc.
-
 * Improve lattice plot
-
 * Include Distributed.jl
-
 * Integrate with Graphs.jl
-
 * Integrate with NetworkDynamics.jl
-
 * Allow for different types of nodes (for instance in multiple layers)
-
 * Allow for different types of arrows
+* Extend the algorithm to decoupled clusters (as in Salova and D'Souza 2020)
