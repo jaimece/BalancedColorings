@@ -144,6 +144,63 @@ BC.plot_lattice(label,CC,ER,syncpatterns,classesk)
 
 #####
 
+# Ring of 6 nodes with next-nearest neighbors
+# directed, regular, symmetric
+
+label = "nicol_directed"
+println("\n$(label)\n")
+
+# builds adjacency matrix, uses A[source,target]
+ND = 6
+A = zeros(Int64,ND,ND);
+A[1,2] = 1
+A[2,3] = 1
+A[3,4] = 1
+A[4,5] = 1
+A[5,6] = 1
+A[6,1] = 1
+A[3,1] = 1
+A[4,2] = 1
+A[5,3] = 1
+A[6,4] = 1
+A[1,5] = 1
+A[2,6] = 1
+
+sumA = sum(A,dims=1)
+@assert allequal(sumA)
+
+xy = [(cos(2*pi*t/ND),sin(2*pi*t/ND)) for t in 0:(ND-1)]
+
+allelments = permutations(1:ND)
+elments = BC.findsymmetries(A,allelments)
+Nelments = length(elments)
+
+sumA = sum(A,dims=2)
+
+minsyncpattern = BC.findminimalpattern(A,true)
+
+syncpatternsk = BC.findallpatterns(A,true)
+Nsync = length(syncpatternsk)
+
+syncpatterns = BC.createdictionary(A,syncpatternsk,elments)
+
+C, Cnonred = BC.compareall(syncpatterns,syncpatternsk);
+
+# Finds classes of conjugate patterns
+classes, classesk, invclasses = BC.findclasses(syncpatterns,syncpatternsk,elments)
+Nclass = length(classes)
+println("Number of sync patterns : $(Nsync), number of classes : $(Nclass)")
+
+BC.plot_network(label,A,xy)
+
+BC.plot_patterns(label,A,xy,syncpatterns,syncpatternsk,classes,classesk)
+
+CC,ER = BC.latticeclasses(Cnonred,syncpatterns,syncpatternsk,classes,classesk,invclasses)
+
+BC.plot_lattice(label,CC,ER,syncpatterns,classesk)
+
+#####
+
 # Lodi, Sorrentino, Storace - 2021 - One-way dependent clusters and stability of cluster synchronization in directed networks.pdf
 # directed, nonregular, nonsymmetric
 

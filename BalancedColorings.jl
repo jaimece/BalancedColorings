@@ -608,7 +608,7 @@ function nicetitle(x,y)
     xx = replace(x[2:end-1],"["=>"\\{","]"=>"\\}")
     yy = replace(string(y),"x"=>"\\times","C2"=>"\\mathrm{C}_2","C3"=>"\\mathrm{C}_3","C4"=>"\\mathrm{C}_4","C5"=>"\\mathrm{C}_5","C6"=>"\\mathrm{C}_6",
         "D2"=>"\\mathrm{D}_1","D4"=>"\\mathrm{D}_2","D6"=>"\\mathrm{D}_3","D8"=>"\\mathrm{D}_4","D10"=>"\\mathrm{D}_5","D12"=>"\\mathrm{D}_6",
-        "S2"=>"\\mathrm{S}_2","S3"=>"\\mathrm{S}_3","S4"=>"\\mathrm{S}_4","S5"=>"\\mathrm{S}_5","S6"=>"\\mathrm{S}_6")
+        "S2"=>"\\mathrm{S}_2","S3"=>"\\mathrm{S}_3","S4"=>"\\mathrm{S}_4","A4"=>"\\mathrm{A}_4","S5"=>"\\mathrm{S}_5","S6"=>"\\mathrm{S}_6")
     return L"\bowtie = %$xx ~ ; ~ \Sigma = %$yy"
 end
 
@@ -616,7 +616,7 @@ function nicetitle(x,y,z)
     xx = replace(x[2:end-1],"["=>"\\{","]"=>"\\}")
     yy = replace(string(y),"x"=>"\\times","C2"=>"\\mathrm{C}_2","C3"=>"\\mathrm{C}_3","C4"=>"\\mathrm{C}_4","C5"=>"\\mathrm{C}_5","C6"=>"\\mathrm{C}_6",
         "D2"=>"\\mathrm{D}_1","D4"=>"\\mathrm{D}_2","D6"=>"\\mathrm{D}_3","D8"=>"\\mathrm{D}_4","D10"=>"\\mathrm{D}_5","D12"=>"\\mathrm{D}_6",
-        "S2"=>"\\mathrm{S}_2","S3"=>"\\mathrm{S}_3","S4"=>"\\mathrm{S}_4","S5"=>"\\mathrm{S}_5","S6"=>"\\mathrm{S}_6")
+        "S2"=>"\\mathrm{S}_2","S3"=>"\\mathrm{S}_3","S4"=>"\\mathrm{S}_4","A4"=>"\\mathrm{A}_4","S5"=>"\\mathrm{S}_5","S6"=>"\\mathrm{S}_6")
     zz = z>0 ? "" : "(\\mathrm{exotic})"
     return L"\bowtie = %$xx ~ ; ~ \Sigma = %$yy ~~ %$zz"
 end
